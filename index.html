@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tavaasa Cafe | Chakrata Road, Dehradun</title>
+  <meta name="description" content="Tavaasa Cafe on Chakrata Road, opposite FRI, Dehradun. Two-floor cafe and restaurant serving continental and oriental food, pizza, pasta and coffee. Open 9:00 AM to 10:30 PM daily." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown:      #3B1F0A;
+      --brown-mid:  #6B3A1F;
+      --caramel:    #C8813A;
+      --gold:       #E8A84C;
+      --cream:      #FAF5EE;
+      --cream-dark: #F0E8DA;
+      --text:       #2A1608;
+      --text-muted: #7A5C44;
+      --white:      #FFFFFF;
+      --radius:     12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+
+    /* ──── NAV ──── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(59,31,10,0.96); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 68px;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 0.03em; text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--cream); text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--caramel); color: var(--white) !important; padding: 8px 20px; border-radius: 50px; transition: background 0.2s !important; }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--brown) !important; }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--cream); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ──── HERO ──── */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1a0a02 0%, #3B1F0A 40%, #6B3A1F 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 5% 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-circles { position: absolute; inset: 0; pointer-events: none; }
+    .hero-circles::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px; border-radius: 50%;
+      border: 1px solid rgba(200,129,58,0.15);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .hero-circles::after {
+      content: ''; position: absolute;
+      width: 900px; height: 900px; border-radius: 50%;
+      border: 1px solid rgba(200,129,58,0.08);
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-tag { display: inline-block; background: rgba(200,129,58,0.2); color: var(--gold); border: 1px solid rgba(200,129,58,0.4); border-radius: 50px; padding: 6px 18px; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 1rem; }
+    .hero-title span { color: var(--gold); }
+    .hero-sub { font-size: 1.05rem; color: rgba(250,245,238,0.75); max-width: 480px; margin: 0 auto 2.5rem; font-weight: 300; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 14px 32px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.25s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--caramel); color: var(--white); }
+    .btn-primary:hover { background: var(--gold); color: var(--brown); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--cream); border: 1.5px solid rgba(250,245,238,0.4); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-scroll { margin-top: 4rem; color: rgba(250,245,238,0.4); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .hero-scroll::after { content: ''; display: block; width: 1px; height: 40px; background: rgba(200,129,58,0.4); margin: 8px auto 0; }
+
+    /* ──── SECTIONS ──── */
+    section { padding: 90px 5%; }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--caramel); font-weight: 600; margin-bottom: 0.6rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--brown); margin-bottom: 1rem; }
+    .section-sub { color: var(--text-muted); max-width: 520px; font-size: 1rem; }
+    .centered { text-align: center; }
+    .centered .section-sub { margin: 0 auto; }
+
+    /* ──── ABOUT ──── */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .about-visual { position: relative; }
+    .about-card {
+      background: var(--cream); border-radius: var(--radius);
+      padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .about-card::before { content: '"'; position: absolute; top: -10px; right: 20px; font-family: 'Playfair Display', serif; font-size: 8rem; color: var(--gold); opacity: 0.15; line-height: 1; }
+    .about-quote { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; color: var(--brown); line-height: 1.6; margin-bottom: 1.5rem; }
+    .about-grid-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .mini-stat { background: var(--cream-dark); border-radius: 8px; padding: 1rem; text-align: center; }
+    .mini-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--caramel); }
+    .mini-stat span { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .about-text p { color: var(--text-muted); margin-bottom: 1rem; }
+    .about-features { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .about-features li { display: flex; align-items: center; gap: 0.7rem; color: var(--text-muted); font-size: 0.95rem; }
+    .about-features li::before { content: '✦'; color: var(--caramel); font-size: 0.7rem; }
+
+    /* ──── MENU ──── */
+    #menu { background: var(--cream); }
+    .menu-tabs { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin: 2rem 0 3rem; }
+    .tab-btn {
+      padding: 10px 24px; border-radius: 50px; border: 1.5px solid var(--cream-dark);
+      background: var(--white); color: var(--text-muted); font-size: 0.88rem;
+      font-weight: 500; cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--caramel); color: var(--white); border-color: var(--caramel); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .menu-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--cream-dark); overflow: hidden; transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(59,31,10,0.1); }
+    .menu-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: var(--cream); }
+    .menu-body { padding: 1.2rem; }
+    .menu-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--brown); margin-bottom: 0.3rem; }
+    .menu-desc { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+    .menu-footer { display: flex; justify-content: space-between; align-items: center; }
+    .menu-price { font-weight: 700; color: var(--caramel); font-size: 1rem; }
+    .menu-badge { font-size: 0.72rem; background: var(--cream); color: var(--text-muted); padding: 3px 10px; border-radius: 50px; border: 1px solid var(--cream-dark); }
+    .menu-badge.hot { background: #fff3e0; color: #b45309; border-color: #fed7aa; }
+    .menu-badge.popular { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+
+    /* ──── GALLERY ──── */
+    #gallery { background: var(--brown); padding: 90px 5%; }
+    #gallery .section-title { color: var(--cream); }
+    #gallery .section-label { color: var(--gold); }
+    #gallery .section-sub { color: rgba(250,245,238,0.6); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 180px); gap: 1rem; max-width: 900px; margin: 3rem auto 0; }
+    .g-cell { border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; overflow: hidden; position: relative; }
+    .g-cell:first-child { grid-row: span 2; font-size: 5rem; }
+    .g-cell:nth-child(4) { grid-column: span 2; }
+    .g-cell:nth-child(1) { background: #4A2810; }
+    .g-cell:nth-child(2) { background: #5C3418; }
+    .g-cell:nth-child(3) { background: #3D2009; }
+    .g-cell:nth-child(4) { background: #6B3A1F; }
+    .g-cell:nth-child(5) { background: #4A2810; }
+    .g-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, transparent 100%); padding: 1rem 0.8rem 0.7rem; color: #fff; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* ──── TESTIMONIALS ──── */
+    #testimonials { background: var(--cream-dark); }
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 3rem auto 0; }
+    .test-card { background: var(--white); border-radius: var(--radius); padding: 1.8rem; border: 1px solid var(--cream-dark); }
+    .test-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .test-text { font-style: italic; color: var(--text-muted); margin-bottom: 1.2rem; font-size: 0.93rem; line-height: 1.7; }
+    .test-author { display: flex; align-items: center; gap: 0.7rem; }
+    .test-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--caramel); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 0.85rem; }
+    .test-name { font-weight: 600; font-size: 0.88rem; color: var(--brown); }
+    .test-loc { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ──── CONTACT ──── */
+    #contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; max-width: 1000px; margin: 3rem auto 0; align-items: start; }
+    .contact-info-item { display: flex; gap: 1rem; margin-bottom: 1.8rem; }
+    .contact-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .contact-info-item h4 { font-weight: 600; color: var(--brown); margin-bottom: 0.2rem; font-size: 0.9rem; }
+    .contact-info-item p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
+    .hours-table tr { border-bottom: 1px solid var(--cream-dark); }
+    .hours-table td { padding: 0.4rem 0; color: var(--text-muted); }
+    .hours-table td:last-child { text-align: right; font-weight: 500; color: var(--brown); }
+
+    /* form */
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--brown); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--cream-dark);
+      border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+      color: var(--text); background: var(--cream); outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--caramel); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-form { background: var(--caramel); color: white; border: none; padding: 13px 32px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; width: 100%; transition: background 0.2s; }
+    .btn-form:hover { background: var(--brown); }
+    .form-success { display: none; text-align: center; padding: 2rem; color: var(--caramel); }
+    .form-success .checkmark { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+    /* ──── FOOTER ──── */
+    footer { background: var(--brown); color: var(--cream); padding: 60px 5% 30px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold); margin-bottom: 0.8rem; }
+    .footer-tagline { color: rgba(250,245,238,0.5); font-size: 0.85rem; max-width: 260px; line-height: 1.6; }
+    footer h4 { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    footer ul a { color: rgba(250,245,238,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    footer ul a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(250,245,238,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+    .footer-bottom p { color: rgba(250,245,238,0.35); font-size: 0.8rem; }
+
+    /* ──── TOAST / MOBILE ──── */
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--brown); color: var(--cream); padding: 1rem 1.5rem; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); transform: translateY(6rem); opacity: 0; transition: all 0.4s; z-index: 9999; font-size: 0.9rem; max-width: 300px; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast strong { color: var(--gold); }
+
+    /* ──── RESPONSIVE ──── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 68px; left: 0; right: 0; background: rgba(59,31,10,0.98); padding: 1.5rem 5%; gap: 1.2rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .g-cell:first-child { grid-row: span 1; }
+      .g-cell:nth-child(4) { grid-column: span 1; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Tavaasa</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Reserve a Table</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-circles"></div>
+  <div class="hero-content">
+    <div class="hero-tag">☕ Est. Dehradun, Uttarakhand</div>
+    <h1 class="hero-title">Every Sip Tells<br>a <span>Story</span></h1>
+    <p class="hero-sub">On Chakrata Road opposite the Forest Research Institute — a two-floor cafe and restaurant serving coffee, wood-fired pizza and continental plates, open every day.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">Explore Our Menu</a>
+      <a href="#contact" class="btn btn-outline">Reserve a Table</a>
+    </div>
+    <p class="hero-scroll">Scroll to discover</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-card">
+        <p class="about-quote">Rated 4.3 out of 5 across more than 3,800 Google reviews — for the food, the space and the view across the FRI greens.</p>
+        <p style="font-size:0.85rem; color:var(--text-muted)">— Google Maps, verified guest reviews</p>
+        <div class="about-grid-mini">
+          <div class="mini-stat"><strong>4.3★</strong><span>Google Rating</span></div>
+          <div class="mini-stat"><strong>3,800+</strong><span>Google Reviews</span></div>
+          <div class="mini-stat"><strong>2</strong><span>Dining Floors</span></div>
+          <div class="mini-stat"><strong>Daily</strong><span>9 AM – 10:30 PM</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A Cafe Born From Passion</h2>
+      <p>Tavaasa Cafe sits on Chakrata Road, directly opposite the Forest Research Institute. It is a spacious two-floor cafe and restaurant, with seating arranged so that most tables get a degree of privacy and a view over the FRI greens.</p>
+      <p>The kitchen runs a broad continental and oriental menu alongside the coffee counter — pizza, pasta, small plates and desserts — which makes it as workable for a long lunch as for an evening coffee.</p>
+      <ul class="about-features">
+        <li>Extensive continental &amp; oriental menu</li>
+        <li>Two floors of seating with privacy-focused table layout</li>
+        <li>Front and underground parking with attendant on duty</li>
+        <li>Overlooking the Forest Research Institute grounds</li>
+        <li>Gluten-free options available on 24 hours&#39; advance notice</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="centered">
+    <p class="section-label">What We Serve</p>
+    <h2 class="section-title">Our Menu</h2>
+    <p class="section-sub">An indicative selection of dishes guests mention most. The full menu and current prices are available in-store and on the table menu.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab-btn active" data-cat="all">All</button>
+    <button class="tab-btn" data-cat="pizza">Pizza</button>
+    <button class="tab-btn" data-cat="mains">Pasta &amp; Mains</button>
+    <button class="tab-btn" data-cat="plates">Small Plates</button>
+    <button class="tab-btn" data-cat="drinks">Coffee &amp; Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="centered" style="max-width:640px;margin:2rem auto 0;font-size:0.82rem;color:var(--text-muted)">Dishes listed are drawn from publicly posted guest reviews. Availability and prices change — please confirm in-store or by phone.</p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="centered">
+    <p class="section-label">Moments At Tavaasa</p>
+    <h2 class="section-title" style="color:var(--cream)">A Peek Inside</h2>
+    <p class="section-sub">Two floors, wooden textures and greenery, with the Forest Research Institute grounds across the road. Photography to be supplied by the cafe.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-cell">☕<div class="g-label">Coffee Counter</div></div>
+    <div class="g-cell">🍕<div class="g-label">Pizza Kitchen</div></div>
+    <div class="g-cell">🏛️<div class="g-label">FRI Views</div></div>
+    <div class="g-cell">🍰<div class="g-label">Desserts</div></div>
+    <div class="g-cell">🅿️<div class="g-label">On-Site Parking</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="centered">
+    <p class="section-label">Guest Feedback</p>
+    <h2 class="section-title">What Guests Mention Most</h2>
+    <p class="section-sub">Themes drawn from Tavaasa&#39;s public Google reviews — 4.3★ across more than 3,800 ratings. No testimonial on this page is written by us.</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">The food and the presentation. Pizza, pasta and the mezze platter come up repeatedly, and reviewers rate the kitchen consistently well.</p>
+      <div class="test-author"><div class="test-avatar">★</div><div><div class="test-name">Food &amp; Menu</div><div class="test-loc">Most-mentioned theme</div></div></div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">The building and the setting. Two well-planned floors, greenery, and the Forest Research Institute grounds directly across the road.</p>
+      <div class="test-author"><div class="test-avatar">★</div><div><div class="test-name">Space &amp; Ambience</div><div class="test-loc">Most-mentioned theme</div></div></div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★☆</div>
+      <p class="test-text">Easy access and parking. Front and underground parking with an attendant on duty is noted by many reviewers as unusually easy for Chakrata Road.</p>
+      <div class="test-author"><div class="test-avatar">★</div><div><div class="test-name">Access &amp; Parking</div><div class="test-loc">Most-mentioned theme</div></div></div>
+    </div>
+  </div>
+  <p class="centered" style="margin-top:2rem">
+    <a class="btn btn-primary" href="https://www.google.com/maps/place/?q=place_id:ChIJC9FVVAwqCTkR0yhuDrO_WVE" target="_blank" rel="noopener">Read the reviews on Google</a>
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="centered" style="margin-bottom: 0.5rem;">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Visit Us or Book a Table</h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div><h4>Location</h4><p>01, Chakrata Road, opposite FRI, Raj Vihar,<br>Balliwala, Dehradun, Uttarakhand 248001</p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div><h4>Phone</h4><p><a href="tel:+917455034126" style="color:inherit">+91 74550 34126</a></p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🗺️</div>
+        <div><h4>Directions</h4><p><a href="https://www.google.com/maps/place/?q=place_id:ChIJC9FVVAwqCTkR0yhuDrO_WVE" target="_blank" rel="noopener" style="color:inherit">Open in Google Maps</a></p></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Opening Hours</h4>
+          <table class="hours-table">
+            <tr><td>Monday – Sunday</td><td>9:00 AM – 10:30 PM</td></tr>
+            <tr><td>Open</td><td>All seven days</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name" required /></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 ..." /></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Date</label><input type="date" /></div>
+          <div class="form-group"><label>Guests</label>
+            <select>
+              <option>1 person</option><option>2 people</option><option>3–4 people</option>
+              <option>5–6 people</option><option>7+ people</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Message / Special Requests</label><textarea placeholder="Any preferences, allergies, or occasion details…"></textarea></div>
+        <button class="btn-form" type="submit">Send Reservation Request ✦</button>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.8rem">This form does not store your details. Pressing the button opens WhatsApp with your request pre-written, so you can send it directly to the cafe.</p>
+        <div class="form-success" id="formSuccess">
+          <div class="checkmark">✦</div>
+          <p><strong>Almost done.</strong> Your request is ready to send — choose how you would like to reach the cafe.</p>
+          <p style="margin-top:1rem">
+            <a class="btn btn-primary" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-outline" style="color:var(--brown);border-color:var(--caramel)" href="tel:+917455034126">Call +91 74550 34126</a>
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Tavaasa Cafe</div>
+      <p class="footer-tagline">01, Chakrata Road, opposite FRI, Balliwala, Dehradun 248001. Open 9:00 AM – 10:30 PM, seven days a week.</p>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Find Us</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps/place/?q=place_id:ChIJC9FVVAwqCTkR0yhuDrO_WVE" target="_blank" rel="noopener">Google Maps &amp; Reviews</a></li>
+        <li><a href="tel:+917455034126">+91 74550 34126</a></li>
+        <li><a href="https://wa.me/917455034126" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Tavaasa Cafe, Dehradun.</p>
+    <p>Student coursework project, built with the permission of the business. Not an official Tavaasa Cafe website. Business details verified against the cafe&#39;s public Google Business listing on 9 September 2026.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><strong>✦ Tavaasa</strong> — Request ready. Send it on WhatsApp or call to confirm.</div>
+
+<script>
+  // Menu data
+  const items = [
+    { name:"Truffle & Torch Pizza", desc:"Named repeatedly in guest reviews as a must-try", emoji:"🍕", cat:"pizza", badge:"popular" },
+    { name:"Garden Blaze Pizza", desc:"Vegetable-forward pizza from the wood-fired kitchen", emoji:"🍕", cat:"pizza", badge:"" },
+    { name:"Smoky BBQ Pizza", desc:"Thin-crust available on request", emoji:"🍕", cat:"pizza", badge:"" },
+    { name:"Alfredo Tortellini", desc:"Filled pasta in a cream sauce", emoji:"🍝", cat:"mains", badge:"popular" },
+    { name:"Mushroom Alfredo", desc:"A frequently recommended pasta on the continental menu", emoji:"🍄", cat:"mains", badge:"hot" },
+    { name:"Japanese Katsu Curry", desc:"From the oriental section; vegetarian version available on request", emoji:"🍛", cat:"mains", badge:"" },
+    { name:"Mezze Platter", desc:"Shared small plates from the Mediterranean section", emoji:"🫓", cat:"plates", badge:"popular" },
+    { name:"Spanakopita", desc:"Spinach and feta in filo pastry", emoji:"🥧", cat:"plates", badge:"" },
+    { name:"Gluten-Free Options", desc:"Available with 24 hours' advance notice — please call to arrange", emoji:"🌾", cat:"plates", badge:"" },
+    { name:"Coffee Counter", desc:"Espresso-based coffee served through the day", emoji:"☕", cat:"drinks", badge:"" },
+    { name:"Fiery Watermelon Juice", desc:"House cooler mentioned in guest reviews", emoji:"🍉", cat:"drinks", badge:"hot" },
+    { name:"Desserts", desc:"Rotating dessert selection — ask your server for the day's list", emoji:"🍰", cat:"drinks", badge:"" },
+  ];
+
+  function renderMenu(cat) {
+    const grid = document.getElementById('menuGrid');
+    const filtered = cat === 'all' ? items : items.filter(i => i.cat === cat);
+    grid.innerHTML = filtered.map(i => `
+      <div class="menu-card">
+        <div class="menu-img">${i.emoji}</div>
+        <div class="menu-body">
+          <div class="menu-name">${i.name}</div>
+          <div class="menu-desc">${i.desc}</div>
+          <div class="menu-footer">
+            <span class="menu-price" style="font-size:0.8rem;font-weight:500;color:var(--text-muted)">Menu price in-store</span>
+            ${i.badge ? `<span class="menu-badge ${i.badge}">${i.badge === 'popular' ? '🔥 Popular' : '✨ Chef\'s Pick'}</span>` : ''}
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  renderMenu('all');
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu(btn.dataset.cat);
+    });
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const nav = document.getElementById('navLinks');
+  ham.addEventListener('click', () => { ham.classList.toggle('open'); nav.classList.toggle('open'); });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { ham.classList.remove('open'); nav.classList.remove('open'); }));
+
+  // Form
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements;
+    const msg =
+      'Table request for Tavaasa Cafe%0A' +
+      'Name: ' + encodeURIComponent(f[0].value || '-') + '%0A' +
+      'Phone: ' + encodeURIComponent(f[1].value || '-') + '%0A' +
+      'Email: ' + encodeURIComponent(f[2].value || '-') + '%0A' +
+      'Date: ' + encodeURIComponent(f[3].value || '-') + '%0A' +
+      'Guests: ' + encodeURIComponent(f[4].value || '-') + '%0A' +
+      'Notes: ' + encodeURIComponent(f[5].value || '-');
+    document.getElementById('waLink').href = 'https://wa.me/917455034126?text=' + msg;
+    form.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 5000);
+  });
+
+  // Scroll spy
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.3)' : 'none';
+  });
+</script>
+</body>
+</html>
